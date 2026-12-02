@@ -1,9 +1,5 @@
 # solar2d-linux
 
-<p align="center">
-  <img src="https://mark.sylphx.com/api/v1/mark/hero?type=constellation&theme=tokyonight&text=solar2d+linux&desc=Linux+build+of+Solar2DBuilder+for+Android+APK+builds+in+CI&height=200&animation=rise" alt="solar2d-linux — Sylphx Mark banner" width="100%" />
-</p>
-
 Linux builds of **Solar2DBuilder** for CI/CD Android APK builds.
 
 Built from [Solar2D](https://github.com/coronalabs/corona) open source. Automatically updated when Solar2D releases a new version.
