@@ -9,14 +9,14 @@ Built from [Solar2D](https://github.com/coronalabs/corona) open source. Automati
 ## Usage
 
 ```bash
-# Download latest release
-S2D_BUILD=3728
-S2D_YEAR=2026
+# Download a pinned release
+S2D_TAG=2026.3728.1
+S2D_UPSTREAM=3728
 
-curl -fsSL "https://github.com/Cubeage/solar2d-linux/releases/download/${S2D_YEAR}.${S2D_BUILD}/solar2dbuilder-linux-${S2D_BUILD}.tar.gz" \
+curl -fsSL "https://github.com/Cubeage/solar2d-linux-builds/releases/download/${S2D_TAG}/solar2dbuilder-linux-${S2D_UPSTREAM}.tar.gz" \
   | tar -xz
 
-cd "solar2d-linux-${S2D_BUILD}"
+cd "solar2d-linux-${S2D_UPSTREAM}"
 
 # Build your APK (wrapper handles LD_LIBRARY_PATH + virtual display)
 ./Solar2DBuilder.sh build --lua path/to/recipe-android.lua
@@ -27,11 +27,12 @@ cd "solar2d-linux-${S2D_BUILD}"
 ```yaml
 - name: Install Solar2DBuilder
   env:
-    S2D_BUILD: '2026.3728'
+    S2D_TAG: '2026.3728.1'
+    S2D_UPSTREAM: '3728'
   run: |
-    curl -fsSL "https://github.com/Cubeage/solar2d-linux/releases/download/${S2D_BUILD}/solar2dbuilder-linux-${S2D_BUILD#*.}.tar.gz" \
+    curl -fsSL "https://github.com/Cubeage/solar2d-linux-builds/releases/download/${S2D_TAG}/solar2dbuilder-linux-${S2D_UPSTREAM}.tar.gz" \
       | tar -xz -C /opt
-    echo "/opt/solar2d-linux-${S2D_BUILD#*.}" >> $GITHUB_PATH
+    echo "/opt/solar2d-linux-${S2D_UPSTREAM}" >> $GITHUB_PATH
 
 - name: Build APK
   run: Solar2DBuilder.sh build --lua client/ci/recipe-android.lua
@@ -39,7 +40,7 @@ cd "solar2d-linux-${S2D_BUILD}"
 
 ## Releases
 
-Builds are published automatically when Solar2D releases a new version (daily check). See [Releases](https://github.com/Cubeage/solar2d-linux/releases).
+Builds are published automatically when Solar2D releases a new version (daily check). See [Releases](https://github.com/Cubeage/solar2d-linux-builds/releases).
 
 Release tags are `YEAR.BUILD` (first packaging of an upstream Solar2D build) or
 `YEAR.BUILD.REV` (a later packaging revision of the *same* upstream build —
@@ -49,8 +50,8 @@ extracting to `solar2d-linux-<BUILD>/`), so downstream pins point at a
 different release tag without changing their asset path:
 
 ```bash
-# first packaging:   https://github.com/Cubeage/solar2d-linux/releases/download/2026.3728/solar2dbuilder-linux-3728.tar.gz
-# packaging revision: https://github.com/Cubeage/solar2d-linux/releases/download/2026.3728.1/solar2dbuilder-linux-3728.tar.gz
+# first packaging:   https://github.com/Cubeage/solar2d-linux-builds/releases/download/2026.3728/solar2dbuilder-linux-3728.tar.gz
+# packaging revision: https://github.com/Cubeage/solar2d-linux-builds/releases/download/2026.3728.1/solar2dbuilder-linux-3728.tar.gz
 ```
 
 Dispatch a revision with **Actions → Build Solar2DBuilder for Linux → Run
